@@ -73,31 +73,7 @@ Geometry Vault is a procedural geometry synthesis engine designed as an embeddab
 
 ## Implementation Details
 
-### Rate Limiting Strategy
-```python
-# SlowAPI configuration
-@limiter.limit("20/minute")  # Generation endpoints
-@limiter.limit("30/minute")  # Preview/Health endpoints
-```
-
-### Caching Strategy
-```python
-# LRU cache (server-side)
-@functools.lru_cache(maxsize=1024)
-def cached_render_svg(seed, colors, ratio_w, ratio_h)
-
-# Nginx proxy cache
-proxy_cache_valid 200 24h;
-proxy_cache_use_stale error timeout;
-```
-
-### Input Validation
-```python
-seed: str = Field(max_length=128)
-colors: str = Field(max_length=256)  # Regex validated
-ratio_w/h: int = Field(ge=1, le=16)
-scale: int = Field(ge=800, le=4800)
-```
+Enforced by `tests/test_open_access.py`.
 
 ## Monitoring Recommendations
 
